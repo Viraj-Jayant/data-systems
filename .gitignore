@@ -72,5 +72,6 @@ service-account*.json
 data/raw/
 data/interim/
 data/processed/
+data/sample/
 artifacts/
 outputs/
