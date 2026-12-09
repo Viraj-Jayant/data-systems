@@ -1,0 +1,40 @@
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-systems"
+version = "0.1.0"
+description = "AI, data engineering, RAG, and agentic systems toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+
+authors = [
+    { name = "Viraj Jayant" }
+]
+
+dependencies = [
+    "pydantic-settings>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ipykernel",
+    "ruff",
+    "build",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["data_systems*"]
+namespaces = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
