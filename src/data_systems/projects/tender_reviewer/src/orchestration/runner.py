@@ -28,9 +28,10 @@ async def review_tender(
         node=workflow,
         session_service=session_service,
     )
+    # TODO: Consider using user_id-tender_id-review_id as session ID to avoid conflicts and allow multiple reviews per user per tender.
     session = await session_service.create_session(
         app_name=app_name,
-        user_id=tender.tender_id,
+        user_id=tender.tender_id, # TODO: Use a real user ID if available
         state={
             "app:debugging": debugging,
             "app:supported_modality": supported_modality,
